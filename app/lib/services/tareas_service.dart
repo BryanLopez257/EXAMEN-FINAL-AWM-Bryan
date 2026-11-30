@@ -28,7 +28,8 @@ class TareasService {
 
   /// Ejemplo resuelto: GET /v1/info.
   Future<InfoApi> obtenerInfo() async {
-    final respuesta = await _cliente.get(_uri('/v1/info')).timeout(_tiempoMaximo);
+    final respuesta =
+        await _cliente.get(_uri('/v1/info')).timeout(_tiempoMaximo);
     if (respuesta.statusCode != 200) {
       throw ApiException('La API respondió ${respuesta.statusCode}');
     }
@@ -47,9 +48,7 @@ class TareasService {
       throw ApiException('La API respondió ${respuesta.statusCode}');
     }
     final lista = _leerJson(respuesta) as List<dynamic>;
-    return lista
-        .map((e) => Tarea.fromJson(e as Map<String, dynamic>))
-        .toList();
+    return lista.map((e) => Tarea.fromJson(e as Map<String, dynamic>)).toList();
   }
 
   // TODO 4: POST /v1/tareas.

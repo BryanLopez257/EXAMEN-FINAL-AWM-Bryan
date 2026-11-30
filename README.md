@@ -3,6 +3,10 @@
 - **Estudiante:** Bryan López
 - **Variante:** puerto **8080** · cambio visual en `TareaTile`: **tareas vencidas en rojo** (fecha de entrega anterior a hoy y no completada → ícono y fecha en rojo con la marca "(vencida)").
 
+Diseño de la app: Material 3 con tema claro/oscuro, resumen (total, pendientes, vencidas),
+tarjetas con fecha relativa ("En 4 días"), deslizar para recargar, indicador de conexión con la API
+y formulario con campos rellenos y selector de fecha.
+
 ## Estructura
 
 ```
