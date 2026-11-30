@@ -1,0 +1,33 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: secret
+      POSTGRES_DB: campus
+    volumes:
+      - datos_lopez:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d campus"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+    restart: unless-stopped
+
+  api:
+    build: ./api
+    environment:
+      # "db" es el nombre del servicio: Compose lo resuelve en la red interna.
+      DATABASE_URL: postgres://app:secret@db:5432/campus
+      PORT: "3000"
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8080:3000"   # variante: puerto 8080 en el host
+    restart: unless-stopped
+
+volumes:
+  datos_lopez:

@@ -1,0 +1,42 @@
+NAME                        IMAGE                     COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+examen-campustareas-api-1   examen-campustareas-api   "docker-entrypoint.s…"   api       11 seconds ago   Up 4 seconds              0.0.0.0:8080->3000/tcp, [::]:8080->3000/tcp
+examen-campustareas-db-1    postgres:17-alpine        "docker-entrypoint.s…"   db        12 seconds ago   Up 10 seconds (healthy)   5432/tcp
+
+[{"id":1,"titulo":"Informe de Docker","descripcion":"","fechaEntrega":"2026-12-04","completada":false},{"id":2,"titulo":"Práctica de Kubernetes","descripcion":"","fechaEntrega":"2026-12-11","completada":false},{"id":3,"titulo":"Proyecto integrador","descripcion":"","fechaEntrega":"2027-01-15","completada":false}]
+### POST de una tarea nueva
+{"id":4,"titulo":"Prueba de persistencia","descripcion":"creada con curl","fechaEntrega":"2026-11-20","completada":false}
+
+### docker compose down
+ Container examen-campustareas-api-1 Stopping 
+ Container examen-campustareas-api-1 Stopped 
+ Container examen-campustareas-api-1 Removing 
+ Container examen-campustareas-api-1 Removed 
+ Container examen-campustareas-db-1 Stopping 
+ Container examen-campustareas-db-1 Stopped 
+ Container examen-campustareas-db-1 Removing 
+ Container examen-campustareas-db-1 Removed 
+ Network examen-campustareas_default Removing 
+ Network examen-campustareas_default Removed 
+
+### docker compose up -d
+ Network examen-campustareas_default Creating 
+ Network examen-campustareas_default Creating 
+ Network examen-campustareas_default Created 
+ Network examen-campustareas_default Created 
+ Container examen-campustareas-db-1 Creating 
+ Container examen-campustareas-db-1 Created 
+ Container examen-campustareas-api-1 Creating 
+ Container examen-campustareas-api-1 Created 
+ Container examen-campustareas-db-1 Starting 
+ Container examen-campustareas-db-1 Started 
+ Container examen-campustareas-db-1 Waiting 
+ Container examen-campustareas-db-1 Healthy 
+ Container examen-campustareas-api-1 Starting 
+ Container examen-campustareas-api-1 Started 
+ Container examen-campustareas-db-1 Waiting 
+ Container examen-campustareas-api-1 Waiting 
+ Container examen-campustareas-db-1 Healthy 
+ Container examen-campustareas-api-1 Healthy 
+
+### Lista tras reiniciar (la tarea sigue)
+[{"id":4,"titulo":"Prueba de persistencia","descripcion":"creada con curl","fechaEntrega":"2026-11-20","completada":false},{"id":1,"titulo":"Informe de Docker","descripcion":"","fechaEntrega":"2026-12-04","completada":false},{"id":2,"titulo":"Práctica de Kubernetes","descripcion":"","fechaEntrega":"2026-12-11","completada":false},{"id":3,"titulo":"Proyecto integrador","descripcion":"","fechaEntrega":"2027-01-15","completada":false}]
